@@ -187,23 +187,6 @@ document.getElementById('btnCadastrar').onclick = () => {
   salvar();
 };
 
-document.getElementById('btnBackup').onclick = () => {
-  const blob = new Blob([JSON.stringify(clientes, null, 2)], {type:'application/json'});
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = 'aroma-prime-backup-' + hoje() + '.json';
-  a.click(); URL.revokeObjectURL(a.href);
-};
-document.getElementById('btnImportar').onclick = () => document.getElementById('arquivo').click();
-document.getElementById('arquivo').onchange = e => {
-  const f = e.target.files[0]; if (!f) return;
-  f.text().then(t => {
-    const dados = JSON.parse(t);
-    if (!Array.isArray(dados)) throw new Error('formato');
-    if (confirm('Restaurar este backup? Ele substitui as cartelas deste aparelho.')){ clientes = dados; salvar(); }
-  }).catch(() => alert('Esse arquivo não é um backup válido.'));
-};
-
 // Trava por PIN: protege a tela neste aparelho. A proteção dos dados
 // vem de eles não existirem no código público, só aqui dentro.
 async function hashPin(pin){
