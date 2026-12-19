@@ -90,7 +90,7 @@ const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
 const dataBR = s => (s || '').split('-').reverse().join('/');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function salvar(){ localStorage.setItem('ap2', JSON.stringify(clientes)); render(); }
+const BANCO='https://script.google.com/macros/s/AKfycbwqvu-b2Pj9-7R9YlqySbOz3e6fEgFV_yPPrmx2XKZD-eUuK2JY4FCw5v34n6ByxObs5w/exec',CHAVE='K7pQ9xM2vR8nL4wT6yH3zF5bN1cD9sAJ';function salvar(){localStorage.setItem('ap2',JSON.stringify(clientes));render();fetch(BANCO,{method:'POST',body:JSON.stringify({t:CHAVE,dados:clientes})}).catch(()=>{})}async function carregar(){try{let r=await fetch(BANCO+'?t='+CHAVE);let d=await r.json();if(Array.isArray(d)&&d.length){clientes=d;localStorage.setItem('ap2',JSON.stringify(d));render()}}catch(e){}}
 
 function render(){
   const lista = document.getElementById('lista');
@@ -137,7 +137,7 @@ function render(){
           <div><label>Dia de pagar</label><input id="dia${i}" type="number" inputmode="numeric" min="1" max="31" value="${esc(c.dia)}"></div>
           <div><label>Qtd. de parcelas</label><input id="parc${i}" type="number" inputmode="numeric" min="1" max="24" value="${parc}"></div>
         </div>
-        <button class="acao" data-ajustar="${i}">Salvar ajuste</button></details><button class="acao" style="background:#5a0d0d;color:#fff" data-excluir="${i}">Excluir cliente</button>
+        <button class="acao" data-ajustar="${i}">Salvar ajuste</button></details><button class="acao" style="background:#128c4a;color:#fff" data-compartilhar="${i}">Compartilhar</button><button class="acao" style="background:#5a0d0d;color:#fff" data-excluir="${i}">Excluir cliente</button>
       </div>
     </div>`;
   }).join('');
@@ -148,6 +148,7 @@ document.getElementById('lista').addEventListener('click', e => {
   const val = id => document.getElementById(id).value;
   if (b.dataset.abrir !== undefined && b.dataset.abrir !== '')
     document.getElementById('det' + b.dataset.abrir).classList.toggle('oculto');
+  else if(b.dataset.compartilhar){let c=clientes[+b.dataset.compartilhar],t=c.itens.reduce((s,x)=>s+ +x[2],0),pg=c.pags.reduce((s,x)=>s+ +x[1],0),cv=document.createElement('canvas');cv.width=800;cv.height=1000;let x=cv.getContext('2d');x.fillStyle='#111';x.fillRect(0,0,800,1000);x.fillStyle='#d4af37';x.font='bold 48px Arial';x.fillText('AROMA PRIME',60,90);x.fillStyle='#fff';x.font='36px Arial';x.fillText(c.nome,60,170);x.font='30px Arial';let y=250;c.itens.forEach(i=>{x.fillText(dataBR(i[0])+' '+i[1],60,y);x.fillText(brl(+i[2]),600,y);y+=50});y+=30;x.fillText('Total '+brl(t),60,y);y+=50;x.fillText('Já pagou '+brl(pg),60,y);y+=50;x.fillStyle='#d4af37';x.font='bold 38px Arial';x.fillText('Falta '+brl(t-pg),60,y);cv.toBlob(async bl=>{let f=new File([bl],'aroma.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else{let a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='aroma.png';a.click()}})}
   else if (b.dataset.excluir){if(confirm('Excluir cliente?')){clientes.splice(+b.dataset.excluir,1);salvar();}}
   else if (b.dataset.pagar !== undefined && b.dataset.pagar !== ''){
     const i = +b.dataset.pagar, v = parseFloat(String(val('pv'+i)).replace(',', '.'));
@@ -205,7 +206,7 @@ async function entrar(){
   sessionStorage.setItem('ap2aberto', '1');
   document.getElementById('trava').classList.add('oculto');
   document.getElementById('app').classList.remove('oculto');
-  render();
+  render();carregar();
 }
 document.getElementById('pinBotao').onclick = entrar;
 document.getElementById('pin').addEventListener('keydown', e => { if (e.key === 'Enter') entrar(); });
