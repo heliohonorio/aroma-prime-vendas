@@ -1,0 +1,10 @@
+<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>Aroma Prime Vendas</title>
+<style>body{background:#000;color:#e8c87a;font-family:Georgia;margin:0;padding:20px}img{width:100%;border-radius:16px}input,button{width:100%;padding:14px;margin:6px 0;border-radius:10px;border:1px solid #c9a227;background:#111;color:#fff}button{background:#c9a227;color:#000;font-weight:bold}.card{border:1px solid #c9a227;border-radius:16px;padding:16px;margin:14px 0}</style>
+<img src="logo.jpg"><h1>Controle de Vendas</h1><div id=list></div>
+<h2>Novo cliente</h2><input id=nome placeholder=Nome><input id=dia placeholder="Dia de pagar"><button onclick=add()>Adicionar</button>
+<script>
+let d=JSON.parse(localStorage.ap||'[{"nome":"01 - Joelma","dia":15,"itens":[["19/12/2026","Coffee",229.9],["19/12/2026","Kit Liz",239.9]],"pago":0},{"nome":"02 - Luzinete","dia":15,"itens":[["19/12/2026","Desodorante Liz",39.9],["19/12/2026","Desodorante Liz",39.9],["19/12/2026","Desodorante Zaad",39.9]],"pago":0}]');
+function save(){localStorage.ap=JSON.stringify(d);render()}
+function render(){list.innerHTML=d.map((c,i)=>{let t=c.itens.reduce((s,x)=>s+x[2],0);return `<div class=card><h2>${c.nome}</h2><p>Dia ${c.dia}</p>${c.itens.map(x=>`<p>${x[0]} — ${x[1]} — R$ ${x[2].toFixed(2)}</p>`).join('')}<p>Total R$ ${t.toFixed(2)} | Pago R$ ${c.pago.toFixed(2)} | <b>Falta R$ ${(t-c.pago).toFixed(2)}</b></p><input id=p${i} type=number placeholder="Recebi quanto?"><button onclick="d[${i}].pago+=+p${i}.value;save()">Registrar pagamento</button><input id=pr${i} placeholder=Produto><input id=v${i} type=number placeholder=Valor><button onclick="d[${i}].itens.push([new Date().toLocaleDateString('pt-BR'),pr${i}.value,+v${i}.value]);save()">Adicionar produto</button></div>`}).join('')}
+function add(){d.push({nome:String(d.length+1).padStart(2,'0')+' - '+nome.value,dia:dia.value,itens:[],pago:0});save()}render()
+</script>
