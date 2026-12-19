@@ -168,11 +168,11 @@ document.getElementById('lista').addEventListener('click', e => {
   }
   else if (b.dataset.apagarItem){
     const [i,j] = b.dataset.apagarItem.split(':').map(Number);
-    if (confirm('Apagar este produto da cartela?')){ clientes[i].itens.splice(j,1); salvar(); document.getElementById('det'+i).classList.remove('oculto'); }
+    if (confirm('Apagar este produto da cartela?')){ clientes[i].itens.splice(j,1); salvar();location.reload(); }
   }
   else if (b.dataset.apagarPag){
     const [i,j] = b.dataset.apagarPag.split(':').map(Number);
-    if (1){ clientes[i].pags.splice(j,1); salvar(); document.getElementById('det'+i).classList.remove('oculto'); }
+    if (1){ clientes[i].pags.splice(j,1); salvar();location.reload(); }
   }
 });
 
