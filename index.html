@@ -1,7 +1,7 @@
-<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>Aroma Prime</title>
+<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>Aroma Prime</title><link rel=manifest href=manifest.json><meta name=apple-mobile-web-app-capable content=yes><link rel=apple-touch-icon href=logo.jpg>
 <style>body{background:radial-gradient(circle at top,#2a1e05,#000 65%);color:#e8c87a;font-family:Georgia;margin:0;padding:18px}img{width:100%;border-radius:18px}button,input{width:100%;padding:15px;margin:7px 0;border-radius:12px;border:1px solid #c9a227;background:#111;color:#fff;box-sizing:border-box}button{background:linear-gradient(#e8c87a,#a87f1f);color:#000;font-weight:bold}.card{border:1px solid #c9a227;border-radius:18px;padding:18px;margin:14px 0;background:linear-gradient(145deg,#171106,#000);box-shadow:0 0 24px #c9a22744}.hide{display:none}h1{text-align:center;letter-spacing:3px}</style>
 <img src="logo.jpg"><h1>CONTROLE DE VENDAS</h1><div id=list></div>
-<button onclick="novo.classList.toggle('hide')">+ Novo cliente</button><div id=novo class=hide><input id=nome placeholder=Nome><input id=dia type=number placeholder="Dia de pagar"><input id=parc type=number placeholder="Qtd parcelas"><button onclick=add()>Cadastrar</button></div>
+<button onclick="novo.classList.toggle('hide')">＋</button><div id=novo class=hide><input id=nome placeholder=Nome><input id=dia type=number placeholder="Dia de pagar"><input id=parc type=number placeholder="Qtd parcelas"><button onclick=add()>Cadastrar</button></div>
 <script>
 let d=JSON.parse(localStorage.ap2||'[{"nome":"01 - Joelma","dia":15,"parc":3,"itens":[["2026-12-19","Coffee",229.9],["2026-12-19","Kit Liz",239.9]],"pags":[]},{"nome":"02 - Luzinete","dia":15,"parc":3,"itens":[["2026-12-19","Desodorante Liz",39.9],["2026-12-19","Desodorante Liz",39.9],["2026-12-19","Desodorante Zaad",39.9]],"pags":[]}]');
 let hoje=new Date().toISOString().slice(0,10);
