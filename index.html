@@ -119,20 +119,20 @@ function render(){
         ${c.pags.length ? c.pags.map((x,j) =>
           `<div class="linha"><span>Pagou em ${dataBR(x[0])}</span><span><b>${brl(+x[1]||0)}</b> <button class="apagar" data-apagar-pag="${i}:${j}" aria-label="Apagar pagamento">×</button></span></div>`).join('')
           : '<div class="linha"><span>Nenhum pagamento ainda</span></div>'}
-        <details><summary>Registrar pagamento</summary>
+        <details><summary style="background:#14532d">Registrar pagamento</summary>
         <div class="dois">
           <div><label>Data do pagamento</label><input id="pd${i}" type="date" value="${hoje()}"></div>
           <div><label>Valor recebido</label><input id="pv${i}" type="text" inputmode="numeric" data-moeda="1" placeholder="0,00"></div>
         </div>
         <button class="acao" data-pagar="${i}">Registrar pagamento</button></details>
-        <details><summary>Adicionar produto</summary>
+        <details><summary style="background:#1e3a5f">Adicionar produto</summary>
         <label>Produto</label><input id="pr${i}" placeholder="Nome do produto">
         <div class="dois">
           <div><label>Data da compra</label><input id="od${i}" type="date" value="${hoje()}"></div>
           <div><label>Valor</label><input id="v${i}" type="text" inputmode="numeric" data-moeda="1" placeholder="0,00"></div>
         </div>
         <button class="acao" data-produto="${i}">Adicionar produto</button></details>
-        <details><summary>Ajustar cartela</summary>
+        <details><summary style="background:#5b21b6">Ajustar cartela</summary>
         <div class="dois">
           <div><label>Dia de pagar</label><input id="dia${i}" type="number" inputmode="numeric" min="1" max="31" value="${esc(c.dia)}"></div>
           <div><label>Qtd. de parcelas</label><input id="parc${i}" type="number" inputmode="numeric" min="1" max="24" value="${parc}"></div>
