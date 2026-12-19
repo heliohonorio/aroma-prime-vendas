@@ -1,11 +1,239 @@
-<!doctype html><meta name=viewport content="width=device-width,initial-scale=1"><title>Aroma Prime</title><link rel=manifest href=manifest.json><meta name=apple-mobile-web-app-capable content=yes><link rel=apple-touch-icon href=logo.jpg>
-<style>body{background:radial-gradient(circle at top,#2a1e05,#000 65%);color:#e8c87a;font-family:Georgia;margin:0;padding:18px}img{width:100%;border-radius:18px}button,input{width:100%;padding:15px;margin:7px 0;border-radius:12px;border:1px solid #c9a227;background:#111;color:#fff;box-sizing:border-box}button{background:linear-gradient(#e8c87a,#a87f1f);color:#000;font-weight:bold}.card{border:1px solid #c9a227;border-radius:18px;padding:18px;margin:14px 0;background:linear-gradient(145deg,#171106,#000);box-shadow:0 0 24px #c9a22744}.hide{display:none}h1{text-align:center;letter-spacing:3px}</style>
-<img src="logo.jpg"><h1>CONTROLE DE VENDAS</h1><div id=list></div>
-<button onclick="novo.classList.toggle('hide')">＋</button><div id=novo class=hide><input id=nome placeholder=Nome><input id=dia type=number placeholder="Dia de pagar"><input id=parc type=number placeholder="Qtd parcelas"><button onclick=add()>Cadastrar</button></div>
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Aroma Prime — Controle de Vendas</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Aroma Prime">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{background:#000}
+  body{margin:0;padding:16px 14px 40px;background:radial-gradient(circle at top,#2a1e05,#000 65%);color:#f3e2b3;font-family:Georgia,'Times New Roman',serif;min-height:100dvh}
+  main{max-width:520px;margin:0 auto}
+  .logo{width:100%;border-radius:18px;display:block;border:1px solid #c9a22755}
+  h1{text-align:center;letter-spacing:3px;font-size:20px;color:#e8c87a;margin:14px 0 4px;font-weight:normal}
+  .sub{text-align:center;color:#b89b5e;font-size:13px;margin:0 0 18px;letter-spacing:1px}
+  .card{border:1px solid #c9a227;border-radius:18px;padding:14px;margin:12px 0;background:linear-gradient(145deg,#171106,#000);box-shadow:0 0 24px #c9a22733}
+  button{font-family:inherit;font-size:16px;cursor:pointer}
+  .acessar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px;border-radius:14px;border:1px solid #c9a227;background:linear-gradient(#e8c87a,#a87f1f);color:#000;font-weight:bold;text-align:left}
+  .acessar span:last-child{font-size:13px;letter-spacing:1px;white-space:nowrap}
+  .detalhe{padding-top:12px}
+  .linha{display:flex;justify-content:space-between;gap:10px;padding:7px 2px;border-bottom:1px solid #c9a2272b;font-size:15px}
+  .linha b{color:#fff;white-space:nowrap}
+  .total{font-size:16px;color:#e8c87a}
+  .total b{color:#e8c87a}
+  h2{font-size:14px;letter-spacing:2px;color:#b89b5e;margin:16px 0 6px;font-weight:normal;text-transform:uppercase}
+  label{display:block;font-size:13px;color:#b89b5e;margin:10px 0 4px;letter-spacing:1px}
+  input{width:100%;max-width:100%;padding:13px;border-radius:12px;border:1px solid #c9a22788;background:#111;color:#fff;font-size:16px;font-family:inherit}
+  input[type=date]{min-height:50px}
+  .dois{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .acao{width:100%;padding:14px;margin-top:12px;border-radius:12px;border:1px solid #c9a227;background:transparent;color:#e8c87a;font-weight:bold;letter-spacing:1px}
+  .acao:active{background:#c9a22733}
+  .discreto{display:block;margin:18px auto 0;padding:10px 22px;border-radius:999px;border:1px solid #c9a22788;background:transparent;color:#e8c87a;font-size:15px;letter-spacing:1px}
+  .apagar{background:none;border:none;color:#8a6d2f;font-size:18px;padding:0 2px;line-height:1}
+  .vazio{text-align:center;color:#b89b5e;padding:22px 10px;font-size:15px;line-height:1.6}
+  .rodape{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:26px}
+  .rodape button{padding:8px 14px;border-radius:999px;border:1px solid #c9a22755;background:transparent;color:#b89b5e;font-size:13px}
+  #trava{position:fixed;inset:0;background:radial-gradient(circle at top,#2a1e05,#000 65%);display:flex;align-items:center;justify-content:center;padding:20px;z-index:10}
+  #trava .caixa{width:100%;max-width:340px;text-align:center}
+  #trava img{width:150px;border-radius:16px;border:1px solid #c9a22755}
+  #pin{text-align:center;letter-spacing:8px;font-size:22px;margin-top:14px}
+  .erro{color:#e08a8a;font-size:14px;min-height:20px;margin:8px 0 0}
+  .oculto{display:none!important}
+</style>
+</head>
+<body>
+<div id="trava">
+  <div class="caixa">
+    <img src="logo.jpg" alt="Aroma Prime">
+    <h1>CONTROLE DE VENDAS</h1>
+    <p class="sub" id="travaTexto">Digite seu PIN</p>
+    <input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="••••">
+    <p class="erro" id="pinErro"></p>
+    <button class="acao" id="pinBotao">Entrar</button>
+  </div>
+</div>
+
+<main id="app" class="oculto">
+  <img class="logo" src="logo.jpg" alt="Aroma Prime — Cosméticos e Perfumes">
+  <h1>CONTROLE DE VENDAS</h1>
+  <p class="sub">Cartelas de clientes</p>
+  <div id="lista"></div>
+  <button class="discreto" id="btnNovo">＋ Novo cliente</button>
+  <div id="novo" class="card oculto">
+    <label for="nome">Nome do cliente</label>
+    <input id="nome" placeholder="Nome">
+    <div class="dois">
+      <div><label for="dia">Dia de pagar</label><input id="dia" type="number" inputmode="numeric" min="1" max="31" placeholder="Ex.: 10"></div>
+      <div><label for="parc">Qtd. de parcelas</label><input id="parc" type="number" inputmode="numeric" min="1" max="24" placeholder="Ex.: 3"></div>
+    </div>
+    <button class="acao" id="btnCadastrar">Cadastrar cliente</button>
+  </div>
+  <div class="rodape">
+    <button id="btnBackup">Salvar backup</button>
+    <button id="btnImportar">Restaurar backup</button>
+    <button id="btnBloquear">Bloquear</button>
+    <input id="arquivo" type="file" accept="application/json" class="oculto">
+  </div>
+</main>
+
 <script>
-let d=JSON.parse(localStorage.ap2||'[{"nome":"01 - Joelma","dia":15,"parc":3,"itens":[["2026-12-19","Coffee",229.9],["2026-12-19","Kit Liz",239.9]],"pags":[]},{"nome":"02 - Luzinete","dia":15,"parc":3,"itens":[["2026-12-19","Desodorante Liz",39.9],["2026-12-19","Desodorante Liz",39.9],["2026-12-19","Desodorante Zaad",39.9]],"pags":[]}]');
-let hoje=new Date().toISOString().slice(0,10);
-function save(){localStorage.ap2=JSON.stringify(d);render()}
-function render(){list.innerHTML=d.map((c,i)=>{let t=c.itens.reduce((s,x)=>s+x[2],0),p=c.pags.reduce((s,x)=>s+x[1],0);return `<div class=card><button onclick="det${i}.classList.toggle('hide')">${c.nome} — falta R$ ${(t-p).toFixed(2)}</button><div id=det${i} class=hide><p>Dia de pagar: ${c.dia} | Parcelas: ${c.parc}</p>${c.itens.map(x=>`<p>${x[0].split('-').reverse().join('/')} — ${x[1]} — R$ ${x[2].toFixed(2)}</p>`).join('')}<p>Total R$ ${t.toFixed(2)} | Pago R$ ${p.toFixed(2)} | <b>Falta R$ ${(t-p).toFixed(2)}</b></p>${c.pags.map(x=>`<p>Pagou ${x[0].split('-').reverse().join('/')} — R$ ${x[1].toFixed(2)}</p>`).join('')}<input id=pd${i} type=date value=${hoje}><input id=pv${i} type=number placeholder="Valor recebido"><button onclick="d[${i}].pags.push([pd${i}.value,+pv${i}.value]);save()">Registrar pagamento</button><input id=od${i} type=date value=${hoje}><input id=pr${i} placeholder=Produto><input id=v${i} type=number placeholder=Valor><button onclick="d[${i}].itens.push([od${i}.value,pr${i}.value,+v${i}.value]);save()">Adicionar produto</button></div></div>`}).join('')}
-function add(){d.push({nome:String(d.length+1).padStart(2,'0')+' - '+nome.value,dia:dia.value,parc:parc.value,itens:[],pags:[]});save()}render()
+// Os dados das clientes ficam SOMENTE neste aparelho (localStorage).
+// Nenhum nome, produto ou valor vai no código público da página.
+let clientes = [];
+try { clientes = JSON.parse(localStorage.getItem('ap2') || '[]'); } catch(e) { clientes = []; }
+const hoje = () => new Date().toLocaleDateString('en-CA'); // AAAA-MM-DD local
+const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
+const dataBR = s => (s || '').split('-').reverse().join('/');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+function salvar(){ localStorage.setItem('ap2', JSON.stringify(clientes)); render(); }
+
+function render(){
+  const lista = document.getElementById('lista');
+  if (!clientes.length){
+    lista.innerHTML = '<div class="card vazio">Nenhuma cliente cadastrada neste aparelho ainda.<br>Toque em <b>＋ Novo cliente</b> para começar,<br>ou restaure um backup salvo.</div>';
+    return;
+  }
+  lista.innerHTML = clientes.map((c, i) => {
+    const total = c.itens.reduce((s,x) => s + (+x[2] || 0), 0);
+    const pago  = c.pags.reduce((s,x) => s + (+x[1] || 0), 0);
+    const falta = total - pago;
+    const parc  = Math.max(1, +c.parc || 1);
+    return `<div class="card">
+      <button class="acessar" data-abrir="${i}"><span>${esc(c.nome)}</span><span>ACESSAR ›</span></button>
+      <div class="detalhe oculto" id="det${i}">
+        <div class="linha"><span>Dia de pagar</span><b>todo dia ${esc(c.dia)}</b></div>
+        <div class="linha"><span>Parcelas</span><b>${parc}x de ${brl(total/parc)}</b></div>
+        <h2>Pedidos</h2>
+        ${c.itens.length ? c.itens.map((x,j) =>
+          `<div class="linha"><span>${dataBR(x[0])} — ${esc(x[1])}</span><span><b>${brl(+x[2]||0)}</b> <button class="apagar" data-apagar-item="${i}:${j}" aria-label="Apagar produto">×</button></span></div>`).join('')
+          : '<div class="linha"><span>Nenhum produto ainda</span></div>'}
+        <div class="linha total"><span>Total</span><b>${brl(total)}</b></div>
+        <div class="linha"><span>Já pagou</span><b>${brl(pago)}</b></div>
+        <div class="linha total"><span>Falta receber</span><b>${brl(falta)}</b></div>
+        <h2>Pagamentos recebidos</h2>
+        ${c.pags.length ? c.pags.map((x,j) =>
+          `<div class="linha"><span>Pagou em ${dataBR(x[0])}</span><span><b>${brl(+x[1]||0)}</b> <button class="apagar" data-apagar-pag="${i}:${j}" aria-label="Apagar pagamento">×</button></span></div>`).join('')
+          : '<div class="linha"><span>Nenhum pagamento ainda</span></div>'}
+        <h2>Registrar pagamento</h2>
+        <div class="dois">
+          <div><label>Data do pagamento</label><input id="pd${i}" type="date" value="${hoje()}"></div>
+          <div><label>Valor recebido</label><input id="pv${i}" type="number" inputmode="decimal" step="0.01" placeholder="0,00"></div>
+        </div>
+        <button class="acao" data-pagar="${i}">Registrar pagamento</button>
+        <h2>Adicionar produto</h2>
+        <label>Produto</label><input id="pr${i}" placeholder="Nome do produto">
+        <div class="dois">
+          <div><label>Data da compra</label><input id="od${i}" type="date" value="${hoje()}"></div>
+          <div><label>Valor</label><input id="v${i}" type="number" inputmode="decimal" step="0.01" placeholder="0,00"></div>
+        </div>
+        <button class="acao" data-produto="${i}">Adicionar produto</button>
+        <h2>Ajustar cartela</h2>
+        <div class="dois">
+          <div><label>Dia de pagar</label><input id="dia${i}" type="number" inputmode="numeric" min="1" max="31" value="${esc(c.dia)}"></div>
+          <div><label>Qtd. de parcelas</label><input id="parc${i}" type="number" inputmode="numeric" min="1" max="24" value="${parc}"></div>
+        </div>
+        <button class="acao" data-ajustar="${i}">Salvar ajuste</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+document.getElementById('lista').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const val = id => document.getElementById(id).value;
+  if (b.dataset.abrir !== undefined && b.dataset.abrir !== '')
+    document.getElementById('det' + b.dataset.abrir).classList.toggle('oculto');
+  else if (b.dataset.pagar !== undefined && b.dataset.pagar !== ''){
+    const i = +b.dataset.pagar, v = parseFloat(String(val('pv'+i)).replace(',', '.'));
+    if (!val('pd'+i) || !(v > 0)) return alert('Preencha a data e o valor recebido.');
+    clientes[i].pags.push([val('pd'+i), v]); salvar();
+    document.getElementById('det'+i).classList.remove('oculto');
+  }
+  else if (b.dataset.produto !== undefined && b.dataset.produto !== ''){
+    const i = +b.dataset.produto, v = parseFloat(String(val('v'+i)).replace(',', '.'));
+    if (!val('pr'+i).trim() || !val('od'+i) || !(v > 0)) return alert('Preencha produto, data e valor.');
+    clientes[i].itens.push([val('od'+i), val('pr'+i).trim(), v]); salvar();
+    document.getElementById('det'+i).classList.remove('oculto');
+  }
+  else if (b.dataset.ajustar !== undefined && b.dataset.ajustar !== ''){
+    const i = +b.dataset.ajustar;
+    clientes[i].dia = val('dia'+i); clientes[i].parc = val('parc'+i); salvar();
+    document.getElementById('det'+i).classList.remove('oculto');
+  }
+  else if (b.dataset.apagarItem){
+    const [i,j] = b.dataset.apagarItem.split(':').map(Number);
+    if (confirm('Apagar este produto da cartela?')){ clientes[i].itens.splice(j,1); salvar(); document.getElementById('det'+i).classList.remove('oculto'); }
+  }
+  else if (b.dataset.apagarPag){
+    const [i,j] = b.dataset.apagarPag.split(':').map(Number);
+    if (confirm('Apagar este pagamento da cartela?')){ clientes[i].pags.splice(j,1); salvar(); document.getElementById('det'+i).classList.remove('oculto'); }
+  }
+});
+
+document.getElementById('btnNovo').onclick = () => document.getElementById('novo').classList.toggle('oculto');
+document.getElementById('btnCadastrar').onclick = () => {
+  const nome = document.getElementById('nome').value.trim();
+  const dia = document.getElementById('dia').value, parc = document.getElementById('parc').value;
+  if (!nome || !dia || !parc) return alert('Preencha nome, dia de pagar e quantidade de parcelas.');
+  clientes.push({ nome: String(clientes.length+1).padStart(2,'0') + ' - ' + nome, dia, parc, itens: [], pags: [] });
+  document.getElementById('nome').value = '';
+  document.getElementById('novo').classList.add('oculto');
+  salvar();
+};
+
+document.getElementById('btnBackup').onclick = () => {
+  const blob = new Blob([JSON.stringify(clientes, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'aroma-prime-backup-' + hoje() + '.json';
+  a.click(); URL.revokeObjectURL(a.href);
+};
+document.getElementById('btnImportar').onclick = () => document.getElementById('arquivo').click();
+document.getElementById('arquivo').onchange = e => {
+  const f = e.target.files[0]; if (!f) return;
+  f.text().then(t => {
+    const dados = JSON.parse(t);
+    if (!Array.isArray(dados)) throw new Error('formato');
+    if (confirm('Restaurar este backup? Ele substitui as cartelas deste aparelho.')){ clientes = dados; salvar(); }
+  }).catch(() => alert('Esse arquivo não é um backup válido.'));
+};
+
+// Trava por PIN: protege a tela neste aparelho. A proteção dos dados
+// vem de eles não existirem no código público, só aqui dentro.
+async function hashPin(pin){
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('aroma-prime:' + pin));
+  return [...new Uint8Array(buf)].map(x => x.toString(16).padStart(2,'0')).join('');
+}
+const pinGuardado = () => localStorage.getItem('ap2pin');
+if (!pinGuardado()) document.getElementById('travaTexto').textContent = 'Crie um PIN de 4 a 8 números para travar suas cartelas';
+async function entrar(){
+  const pin = document.getElementById('pin').value.trim();
+  const erro = document.getElementById('pinErro');
+  if (!/^\d{4,8}$/.test(pin)){ erro.textContent = 'O PIN precisa ter de 4 a 8 números.'; return; }
+  const h = await hashPin(pin);
+  if (!pinGuardado()) localStorage.setItem('ap2pin', h);
+  else if (h !== pinGuardado()){ erro.textContent = 'PIN errado. Tente de novo.'; return; }
+  sessionStorage.setItem('ap2aberto', '1');
+  document.getElementById('trava').classList.add('oculto');
+  document.getElementById('app').classList.remove('oculto');
+  render();
+}
+document.getElementById('pinBotao').onclick = entrar;
+document.getElementById('pin').addEventListener('keydown', e => { if (e.key === 'Enter') entrar(); });
+document.getElementById('btnBloquear').onclick = () => { sessionStorage.removeItem('ap2aberto'); location.reload(); };
+if (sessionStorage.getItem('ap2aberto') && pinGuardado()){
+  document.getElementById('trava').classList.add('oculto');
+  document.getElementById('app').classList.remove('oculto');
+  render();
+}
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
+</body>
+</html>
