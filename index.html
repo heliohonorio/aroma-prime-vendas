@@ -122,14 +122,14 @@ function render(){
         <details><summary>Registrar pagamento</summary>
         <div class="dois">
           <div><label>Data do pagamento</label><input id="pd${i}" type="date" value="${hoje()}"></div>
-          <div><label>Valor recebido</label><input id="pv${i}" type="number" inputmode="decimal" step="0.01" placeholder="0,00"></div>
+          <div><label>Valor recebido</label><input id="pv${i}" type="text" inputmode="numeric" data-moeda="1" placeholder="0,00"></div>
         </div>
         <button class="acao" data-pagar="${i}">Registrar pagamento</button></details>
         <details><summary>Adicionar produto</summary>
         <label>Produto</label><input id="pr${i}" placeholder="Nome do produto">
         <div class="dois">
           <div><label>Data da compra</label><input id="od${i}" type="date" value="${hoje()}"></div>
-          <div><label>Valor</label><input id="v${i}" type="number" inputmode="decimal" step="0.01" placeholder="0,00"></div>
+          <div><label>Valor</label><input id="v${i}" type="text" inputmode="numeric" data-moeda="1" placeholder="0,00"></div>
         </div>
         <button class="acao" data-produto="${i}">Adicionar produto</button></details>
         <details><summary>Ajustar cartela</summary>
@@ -215,6 +215,7 @@ if (sessionStorage.getItem('ap2aberto') && pinGuardado()){
   document.getElementById('app').classList.remove('oculto');
   render();
 }
+document.addEventListener('input',e=>{if(e.target.dataset.moeda){let v=e.target.value.replace(/\D/g,'');e.target.value=v?(+v/100).toLocaleString('pt-BR',{minimumFractionDigits:2}):''}});
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
