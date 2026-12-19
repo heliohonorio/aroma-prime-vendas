@@ -172,7 +172,7 @@ document.getElementById('lista').addEventListener('click', e => {
   }
   else if (b.dataset.apagarPag){
     const [i,j] = b.dataset.apagarPag.split(':').map(Number);
-    if (confirm('Apagar este pagamento da cartela?')){ clientes[i].pags.splice(j,1); salvar(); document.getElementById('det'+i).classList.remove('oculto'); }
+    if (1){ clientes[i].pags.splice(j,1); salvar(); document.getElementById('det'+i).classList.remove('oculto'); }
   }
 });
 
