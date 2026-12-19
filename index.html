@@ -63,7 +63,7 @@
   <img class="logo" src="logo.jpg" alt="Aroma Prime — Cosméticos e Perfumes">
   <h1>CONTROLE DE VENDAS</h1>
   <p class="sub">Cartelas de clientes</p>
-  <div id="lista"></div>
+  <input id="busca" placeholder="Pesquisar cliente"><div id="lista"></div>
   <button class="discreto" id="btnNovo">＋ Novo cliente</button>
   <div id="novo" class="card oculto">
     <label for="nome">Nome do cliente</label>
@@ -98,7 +98,7 @@ function render(){
     lista.innerHTML = '<div class="card vazio">Nenhuma cliente cadastrada neste aparelho ainda.<br>Toque em <b>＋ Novo cliente</b> para começar,<br>ou restaure um backup salvo.</div>';
     return;
   }
-  lista.innerHTML = clientes.map((c, i) => {
+  lista.innerHTML = clientes.map((c, i) => { if(document.getElementById('busca').value && !c.nome.toLowerCase().includes(document.getElementById('busca').value.toLowerCase())) return '';
     const total = c.itens.reduce((s,x) => s + (+x[2] || 0), 0);
     const pago  = c.pags.reduce((s,x) => s + (+x[1] || 0), 0);
     const falta = total - pago;
@@ -216,6 +216,7 @@ if (sessionStorage.getItem('ap2aberto') && pinGuardado()){
   render();
 }
 document.addEventListener('input',e=>{if(e.target.dataset.moeda){let v=e.target.value.replace(/\D/g,'');e.target.value=v?(+v/100).toLocaleString('pt-BR',{minimumFractionDigits:2}):''}});
+document.getElementById('busca').addEventListener('input',render);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
