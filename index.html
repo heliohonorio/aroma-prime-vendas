@@ -62,7 +62,7 @@ html,body{height:100%;overflow:hidden}main{height:100dvh;overflow:hidden}.logo{m
 <main id="app" class="oculto">
   <img class="logo" src="logo.jpg" alt="Aroma Prime — Cosméticos e Perfumes">
   <h1>CONTROLE DE VENDAS</h1>
-  <p class="sub">Cartelas de clientes</p>
+  <p class="sub">Cartelas de clientes · v29</p>
   <input id="busca" placeholder="Pesquisar cliente"><div id="lista" style="height:34vh;overflow-y:auto"></div>
   <button class="discreto" id="btnNovo">＋ Novo cliente</button>
   <div id="novo" class="card oculto">
@@ -160,7 +160,6 @@ function fecharDetalhe(){
 }
 function aoClicar(e){
   const b = e.target.closest('button'); if (!b) return;
-  if (document.activeElement && document.activeElement.tagName==='INPUT') document.activeElement.blur();
   const val = id => document.getElementById(id).value;
   if (b.dataset.voltar){fecharDetalhe();}
   else if (b.dataset.abrir !== undefined && b.dataset.abrir !== ''){abrirCliente(+b.dataset.abrir);}
