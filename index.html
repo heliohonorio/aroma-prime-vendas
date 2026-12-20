@@ -220,7 +220,7 @@ async function entrar(){
   sessionStorage.setItem('ap2aberto', '1');
   document.getElementById('trava').classList.add('oculto');
   document.getElementById('app').classList.remove('oculto');
-  await carregar();render();
+  render();carregar().then(render);
 }
 document.getElementById('pinBotao').onclick = entrar;
 document.getElementById('pin').addEventListener('keydown', e => { if (e.key === 'Enter') entrar(); });
