@@ -91,7 +91,7 @@ const brl = v => 'R$ ' + v.toFixed(2).replace('.', ',');
 const dataBR = s => (s || '').split('-').reverse().join('/');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-const BANCO='https://script.google.com/macros/s/AKfycbwqvu-b2Pj9-7R9YlqySbOz3e6fEgFV_yPPrmx2XKZD-eUuK2JY4FCw5v34n6ByxObs5w/exec',CHAVE='K7pQ9xM2vR8nL4wT6yH3zF5bN1cD9sAJ';function salvar(){localStorage.setItem('ap2',JSON.stringify(clientes));render();fetch(BANCO,{method:'POST',body:JSON.stringify({t:CHAVE,dados:clientes})}).catch(()=>{})}async function carregar(){try{let r=await fetch(BANCO+'?t='+CHAVE);let d=await r.json();if(Array.isArray(d)&&d.length){clientes=d;localStorage.setItem('ap2',JSON.stringify(d));render()}}catch(e){}}
+const BANCO='https://script.google.com/macros/s/AKfycbwqvu-b2Pj9-7R9YlqySbOz3e6fEgFV_yPPrmx2XKZD-eUuK2JY4FCw5v34n6ByxObs5w/exec',CHAVE='K7pQ9xM2vR8nL4wT6yH3zF5bN1cD9sAJ';function salvar(){localStorage.setItem('ap2',JSON.stringify(clientes));render();fetch(BANCO,{method:'POST',body:JSON.stringify({t:CHAVE,dados:clientes})}).catch(()=>{})}async function carregar(){try{let r=await fetch(BANCO+'?t='+CHAVE);let d=await r.json();if(Array.isArray(d)){clientes=d;localStorage.setItem('ap2',JSON.stringify(d));render()}}catch(e){}}
 
 let clienteAberto = null;
 function render(){
@@ -231,6 +231,7 @@ if (sessionStorage.getItem('ap2aberto') && pinGuardado()){
   document.getElementById('app').classList.remove('oculto');
   carregar().then(render);
 }
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&clienteAberto===null)carregar().then(render)});
 document.addEventListener('input',e=>{if(e.target.dataset.moeda){let v=e.target.value.replace(/\D/g,'');e.target.value=v?(+v/100).toLocaleString('pt-BR',{minimumFractionDigits:2}):''}});
 document.getElementById('busca').addEventListener('input',render);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
