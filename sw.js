@@ -1,6 +1,6 @@
 // Rede primeiro: atualização publicada aparece na hora, sem versão fantasma.
 // O cache só entra se estiver sem internet.
-const CACHE = 'aroma-prime-v2';
+const CACHE = 'aroma-prime-v3';
 self.addEventListener('install', e => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(
   caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))

@@ -234,7 +234,7 @@ if (sessionStorage.getItem('ap2aberto') && pinGuardado()){
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&clienteAberto===null)carregar().then(render)});
 document.addEventListener('input',e=>{if(e.target.dataset.moeda){let v=e.target.value.replace(/\D/g,'');e.target.value=v?(+v/100).toLocaleString('pt-BR',{minimumFractionDigits:2}):''}});
 document.getElementById('busca').addEventListener('input',render);
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js?v=3').catch(() => {});
 </script>
 </body>
 </html>
