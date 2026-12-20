@@ -45,7 +45,7 @@
   #pin{text-align:center;letter-spacing:8px;font-size:22px;margin-top:14px}
   .erro{color:#e08a8a;font-size:14px;min-height:20px;margin:8px 0 0}
   .oculto{display:none!important}
-html,body{height:100%;overflow:hidden}main{height:100dvh;overflow:hidden}.logo{max-height:18vh;object-fit:contain}#lista{background:#0a0a0a}.card{background:#111}.detalhe{position:fixed;inset:0;background:#0a0a0a;overflow-y:auto;padding:20px;z-index:9}*{transition:none!important;animation:none!important}.detalhe{padding-top:60px}main{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}#lista{flex:1;height:auto!important}.logo{width:45%;margin:0 auto}main{padding-top:70px}main{padding-top:110px}main{padding-top:45px;padding-bottom:25px}.logo{width:35%}.logo{width:45%}main{padding-top:35px}.detalhe{-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}.voltar{position:sticky;top:0;z-index:10;background:#111}.voltar{position:static}.detalhe{padding-top:80px}main{padding-top:55px}.acessar{padding:12px}main{font-size:14px}h1{font-size:17px}.card{padding:10px;margin:8px 0}input{padding:10px}</style>
+html,body{height:100%;overflow:hidden}main{height:100dvh;overflow:hidden}.logo{max-height:18vh;object-fit:contain}#lista{background:#0a0a0a}.card{background:#111}.detalhe{position:fixed;inset:0;background:#0a0a0a;overflow-y:auto;padding:20px;z-index:9}*{transition:none!important;animation:none!important}.detalhe{padding-top:60px}main{display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}#lista{flex:1;height:auto!important}.logo{width:45%;margin:0 auto}main{padding-top:70px}main{padding-top:110px}main{padding-top:45px;padding-bottom:25px}.logo{width:35%}.logo{width:45%}main{padding-top:35px}.detalhe{-webkit-overflow-scrolling:touch;touch-action:pan-y;overscroll-behavior:contain}.voltar{position:sticky;top:0;z-index:10;background:#111}.voltar{position:static}.detalhe{padding-top:80px}main{padding-top:55px}.acessar{padding:12px}main{font-size:14px}h1{font-size:17px}.card{padding:10px;margin:8px 0}input{padding:10px}.detalhe{height:100dvh;max-height:100dvh;overflow-y:scroll;padding-bottom:140px}</style>
 </head>
 <body>
 <div id="trava">
@@ -137,42 +137,41 @@ function render(){
           <div><label>Dia de pagar</label><input id="dia${i}" type="number" inputmode="numeric" min="1" max="31" value="${esc(c.dia)}"></div>
           <div><label>Qtd. de parcelas</label><input id="parc${i}" type="number" inputmode="numeric" min="1" max="24" value="${parc}"></div>
         </div>
-        <button class="acao" data-ajustar="${i}">Salvar ajuste</button></details><button class="acao" style="background:#128c4a;color:#fff" data-compartilhar="${i}">Compartilhar</button><button class="acao" style="background:#5a0d0d;color:#fff" data-excluir="${i}">Excluir cliente</button>
+        <button class="acao" data-ajustar="${i}">Salvar ajuste</button></details><button class="acao" style="background:#128c4a;color:#fff" data-compartilhar="${i}">Compartilhar</button><button class="acao" style="background:#5a0d0d;color:#fff" data-excluir="${i}">Excluir cliente</button><button class="acao voltar" data-voltar="1">Voltar</button>
       </div>
     </div>`;
   }).join('');
 }
 
+function abrirCliente(i){document.querySelectorAll('.card').forEach(c=>c.classList.add('oculto'));let d=document.getElementById('det'+i);if(!d)return;d.parentElement.classList.remove('oculto');d.classList.remove('oculto');d.scrollTop=0;}
 document.getElementById('lista').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const val = id => document.getElementById(id).value;
-  if (b.dataset.abrir !== undefined && b.dataset.abrir !== ''){let i=b.dataset.abrir;document.querySelectorAll('.card').forEach(c=>c.classList.add('oculto'));let d=document.getElementById('det'+i);d.parentElement.classList.remove('oculto');d.classList.remove('oculto');if(!d.querySelector('.voltar'))d.insertAdjacentHTML('beforeend','<button class="acao voltar" onclick="location.reload()">Voltar</button>');}
+  if (b.dataset.voltar){render();}
+  else if (b.dataset.abrir !== undefined && b.dataset.abrir !== ''){abrirCliente(+b.dataset.abrir);}
   else if(b.dataset.compartilhar){let c=clientes[+b.dataset.compartilhar],t=c.itens.reduce((s,x)=>s+ +x[2],0),pg=c.pags.reduce((s,x)=>s+ +x[1],0),cv=document.createElement('canvas');cv.width=900;cv.height=1200;let x=cv.getContext('2d'),img=new Image();img.onload=()=>{x.fillStyle='#0a0a0a';x.fillRect(0,0,900,1200);x.strokeStyle='#d4af37';x.lineWidth=6;x.strokeRect(25,25,850,1150);x.drawImage(img,250,45,400,400);x.fillStyle='#fff';x.font='bold 44px Arial';x.fillText(c.nome,60,510);x.font='30px Arial';let y=580;x.fillStyle='#d4af37';x.fillText('PEDIDOS',60,y);y+=50;x.fillStyle='#fff';c.itens.forEach(i=>{x.fillText(dataBR(i[0])+' '+i[1],60,y);x.fillText(brl(+i[2]),650,y);y+=45});y+=20;x.fillStyle='#d4af37';x.fillText('PAGAMENTOS',60,y);y+=50;x.fillStyle='#fff';c.pags.forEach(i=>{x.fillText('Pagou '+dataBR(i[0]),60,y);x.fillText(brl(+i[1]),650,y);y+=45});y+=30;x.fillText('Total '+brl(t),60,y);y+=50;x.fillText('Já pagou '+brl(pg),60,y);y+=60;x.fillStyle='#d4af37';x.font='bold 44px Arial';x.fillText('Falta '+brl(t-pg),60,y);cv.toBlob(async bl=>{let f=new File([bl],'aroma.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))navigator.share({files:[f]});else{let a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download='aroma.png';a.click()}})};img.src='logo.jpg'}
   else if (b.dataset.excluir){if(confirm('Excluir cliente?')){clientes.splice(+b.dataset.excluir,1);salvar();}}
   else if (b.dataset.pagar !== undefined && b.dataset.pagar !== ''){
     const i = +b.dataset.pagar, v = parseFloat(String(val('pv'+i)).replace(',', '.'));
     if (!val('pd'+i) || !(v > 0)) return alert('Preencha a data e o valor recebido.');
-    clientes[i].pags.push([val('pd'+i), v]); salvar();
-    document.getElementById('det'+i).classList.remove('oculto');
+    clientes[i].pags.push([val('pd'+i), v]); salvar(); abrirCliente(i);
   }
   else if (b.dataset.produto !== undefined && b.dataset.produto !== ''){
     const i = +b.dataset.produto, v = parseFloat(String(val('v'+i)).replace(',', '.'));
     if (!val('pr'+i).trim() || !val('od'+i) || !(v > 0)) return alert('Preencha produto, data e valor.');
-    clientes[i].itens.push([val('od'+i), val('pr'+i).trim(), v]); salvar();
-    document.getElementById('det'+i).classList.remove('oculto');
+    clientes[i].itens.push([val('od'+i), val('pr'+i).trim(), v]); salvar(); abrirCliente(i);
   }
   else if (b.dataset.ajustar !== undefined && b.dataset.ajustar !== ''){
     const i = +b.dataset.ajustar;
-    clientes[i].dia = val('dia'+i); clientes[i].parc = val('parc'+i); salvar();
-    document.getElementById('det'+i).classList.remove('oculto');
+    clientes[i].dia = val('dia'+i); clientes[i].parc = val('parc'+i); salvar(); abrirCliente(i);
   }
   else if (b.dataset.apagarItem){
     const [i,j] = b.dataset.apagarItem.split(':').map(Number);
-    if (confirm('Apagar este produto da cartela?')){ clientes[i].itens.splice(j,1); salvar();let d=document.getElementById('det'+i);d.classList.remove('oculto');d.parentElement.classList.remove('oculto');document.querySelectorAll('.card').forEach(c=>{if(c!==d.parentElement)c.classList.add('oculto')});if(!d.querySelector('.voltar'))d.insertAdjacentHTML('beforeend','<button class="acao voltar" onclick="location.reload()">Voltar</button>');d.scrollTop=0; }
+    if (confirm('Apagar este produto da cartela?')){ clientes[i].itens.splice(j,1); salvar(); abrirCliente(i); }
   }
   else if (b.dataset.apagarPag){
     const [i,j] = b.dataset.apagarPag.split(':').map(Number);
-    if (1){ clientes[i].pags.splice(j,1); salvar();let d=document.getElementById('det'+i);d.classList.remove('oculto');d.parentElement.classList.remove('oculto');document.querySelectorAll('.card').forEach(c=>{if(c!==d.parentElement)c.classList.add('oculto')});if(!d.querySelector('.voltar'))d.insertAdjacentHTML('beforeend','<button class="acao voltar" onclick="location.reload()">Voltar</button>');d.scrollTop=0; }
+    if (1){ clientes[i].pags.splice(j,1); salvar(); abrirCliente(i); }
   }
 });
 
