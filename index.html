@@ -159,8 +159,8 @@ function fecharDetalhe(){
   render();
 }
 function aoClicar(e){
-  if (document.activeElement) document.activeElement.blur();
   const b = e.target.closest('button'); if (!b) return;
+  if (document.activeElement && document.activeElement.tagName==='INPUT') document.activeElement.blur();
   const val = id => document.getElementById(id).value;
   if (b.dataset.voltar){fecharDetalhe();}
   else if (b.dataset.abrir !== undefined && b.dataset.abrir !== ''){abrirCliente(+b.dataset.abrir);}
@@ -221,7 +221,7 @@ async function entrar(){
   sessionStorage.setItem('ap2aberto', '1');
   document.getElementById('trava').classList.add('oculto');
   document.getElementById('app').classList.remove('oculto');
-  render();carregar();
+  await carregar();render();
 }
 document.getElementById('pinBotao').onclick = entrar;
 document.getElementById('pin').addEventListener('keydown', e => { if (e.key === 'Enter') entrar(); });
@@ -229,7 +229,7 @@ document.getElementById('btnBloquear').onclick = () => { sessionStorage.removeIt
 if (sessionStorage.getItem('ap2aberto') && pinGuardado()){
   document.getElementById('trava').classList.add('oculto');
   document.getElementById('app').classList.remove('oculto');
-  render();
+  carregar().then(render);
 }
 document.addEventListener('input',e=>{if(e.target.dataset.moeda){let v=e.target.value.replace(/\D/g,'');e.target.value=v?(+v/100).toLocaleString('pt-BR',{minimumFractionDigits:2}):''}});
 document.getElementById('busca').addEventListener('input',render);
